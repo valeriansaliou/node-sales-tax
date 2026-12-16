@@ -560,12 +560,6 @@
     "rate": 0.1
   },
 
-  "KW": {
-    "type": "vat",
-    "currency": "KWD",
-    "rate": 0.05
-  },
-
   "KZ": {
     "type": "vat",
     "currency": "KZT",
@@ -816,12 +810,6 @@
     "type": "vat",
     "currency": "PYG",
     "rate": 0.1
-  },
-
-  "QA": {
-    "type": "vat",
-    "currency": "QAR",
-    "rate": 0.05
   },
 
   "RO": {

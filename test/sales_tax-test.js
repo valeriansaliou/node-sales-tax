@@ -169,6 +169,80 @@ describe("node-sales-tax", function() {
         });
     });
 
+    it("🇰🇼 should fail acquiring Kuwait sales tax [no tax origin]", function() {
+      return SalesTax.getSalesTax("KW")
+        .then(function(tax) {
+          assert.equal(
+            tax.type, "none", "Tax type should be NONE"
+          );
+
+          assert.equal(
+            tax.rate, 0.00, "Tax rate should be 0%"
+          );
+
+          assert.equal(
+            tax.currency, null, "Currency should be empty"
+          );
+
+          assert.equal(
+            tax.area, "worldwide", "Tax area should be WORLDWIDE"
+          );
+
+          assert.equal(
+            tax.exchange, "consumer", "Tax exchange should be CONSUMER"
+          );
+
+          assert.equal(
+            tax.charge.direct, false, "Should not perform a direct charge"
+          );
+
+          assert.equal(
+            tax.charge.reverse, false, "Should not perform a reverse charge"
+          );
+
+          assert.equal(
+            tax.details.length, 0, "Tax details should be empty"
+          );
+        });
+    });
+
+    it("🇶🇦 should fail acquiring Qatar sales tax [no tax origin]", function() {
+      return SalesTax.getSalesTax("QA")
+        .then(function(tax) {
+          assert.equal(
+            tax.type, "none", "Tax type should be NONE"
+          );
+
+          assert.equal(
+            tax.rate, 0.00, "Tax rate should be 0%"
+          );
+
+          assert.equal(
+            tax.currency, null, "Currency should be empty"
+          );
+
+          assert.equal(
+            tax.area, "worldwide", "Tax area should be WORLDWIDE"
+          );
+
+          assert.equal(
+            tax.exchange, "consumer", "Tax exchange should be CONSUMER"
+          );
+
+          assert.equal(
+            tax.charge.direct, false, "Should not perform a direct charge"
+          );
+
+          assert.equal(
+            tax.charge.reverse, false, "Should not perform a reverse charge"
+          );
+
+          assert.equal(
+            tax.details.length, 0, "Tax details should be empty"
+          );
+        });
+    });
+
     it("🇲🇦 should succeed acquiring Morocco sales tax [no tax origin]", function() {
       return SalesTax.getSalesTax("MA")
         .then(function(tax) {
