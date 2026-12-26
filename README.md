@@ -224,11 +224,11 @@ SalesTax.getSalesTax("FR", null, "FR50833085806")
 ```javascript
 SalesTax.getSalesTax("US", "CA")
   .then((tax) => {
-    // This customer has to pay 8.25% VAT (as it is a consumer)
+    // This customer has to pay 7.25% VAT (as it is a consumer)
     /* tax ===
       {
         type     : "vat",
-        rate     : 0.0825,
+        rate     : 0.0725,
         currency : "USD",
         area     : "worldwide",
         exchange : "consumer",
@@ -241,7 +241,7 @@ SalesTax.getSalesTax("US", "CA")
         details  : [
           {
             type : "vat",
-            rate : 0.0825
+            rate : 0.0725
           }
         ]
       }
