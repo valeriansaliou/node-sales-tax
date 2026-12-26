@@ -56,13 +56,13 @@
   "AW": {
     "type": "vat",
     "currency": "AWG",
-    "rate": 0.125,
+    "rate": 0.07,
 
     "before": {
       "2022-12-31T22:00:00.000Z": {
         "type": "vat",
         "currency": "AWG",
-        "rate": 0
+        "rate": 0.06
       }
     }
   },
@@ -134,7 +134,15 @@
   "BS": {
     "type": "vat",
     "currency": "BSD",
-    "rate": 0.12
+    "rate": 0.1,
+
+    "before": {
+      "2021-12-31T22:00:00.000Z": {
+        "type": "vat",
+        "currency": "BSD",
+        "rate": 0.12
+      }
+    }
   },
 
   "BW": {
@@ -589,13 +597,34 @@
   "LI": {
     "type": "vat",
     "currency": "CHF",
-    "rate": 0.077
+    "rate": 0.081,
+
+    "before": {
+      "2023-12-31T22:00:00.000Z": {
+        "type": "vat",
+        "currency": "CHF",
+        "rate": 0.077
+      }
+    }
   },
 
   "LK": {
     "type": "vat",
     "currency": "LKR",
-    "rate": 0.12
+    "rate": 0.18,
+
+    "before": {
+      "2022-08-31T22:00:00.000Z": {
+        "type": "vat",
+        "currency": "LKR",
+        "rate": 0.12
+      },
+      "2023-12-31T22:00:00.000Z": {
+        "type": "vat",
+        "currency": "LKR",
+        "rate": 0.15
+      }
+    }
   },
 
   "LT": {
@@ -913,15 +942,7 @@
   "SR": {
     "type": "vat",
     "currency": "SRD",
-    "rate": 0.15,
-
-    "before": {
-      "2022-12-31T22:00:00.000Z": {
-        "type": "vat",
-        "currency": "SRD",
-        "rate": 0.1
-      }
-    }
+    "rate": 0.1
   },
 
   "SV": {
@@ -936,7 +957,7 @@
     "rate": 0.1,
 
     "before": {
-      "2023-08-31T22:00:00.000Z": {
+      "2027-09-30T22:00:00.000Z": {
         "type": "vat",
         "currency": "THB",
         "rate": 0.07
@@ -1277,6 +1298,14 @@
   "ZW": {
     "type": "vat",
     "currency": "USD",
-    "rate": 0.15
+    "rate": 0.155,
+
+    "before": {
+      "2025-12-31T22:00:00.000Z": {
+        "type": "vat",
+        "currency": "USD",
+        "rate": 0.15
+      }
+    }
   }
 }
