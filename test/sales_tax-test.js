@@ -744,7 +744,7 @@ describe("node-sales-tax", function() {
           );
 
           assert.equal(
-            tax.rate, 0.0825, "Tax rate should be 8.25%"
+            tax.rate, 0.0725, "Tax rate should be 7.25%"
           );
 
           assert.equal(
@@ -776,9 +776,39 @@ describe("node-sales-tax", function() {
           );
 
           assert.equal(
-            tax.details[0].rate, 0.0825, "Tax details #1 rate should be 8.25%"
+            tax.details[0].rate, 0.0725, "Tax details #1 rate should be 7.25%"
           );
         });
+    });
+
+    it("🇺🇸 should succeed acquiring current United States state rates [no tax origin]", function() {
+      var stateRates = {
+        "AR": 0.065,
+        "AZ": 0.056,
+        "CA": 0.0725,
+        "CT": 0.0635,
+        "LA": 0.05,
+        "ME": 0.055,
+        "NC": 0.0475,
+        "NJ": 0.06625,
+        "NM": 0.04875,
+        "OH": 0.0575,
+        "SD": 0.042,
+        "UT": 0.061,
+        "VA": 0.053
+      };
+
+      return Promise.all(
+        Object.keys(stateRates).map(function(stateCode) {
+          return SalesTax.getSalesTax("US", stateCode)
+            .then(function(tax) {
+              assert.equal(
+                tax.rate, stateRates[stateCode],
+                "Tax rate should be up-to-date for " + stateCode
+              );
+            });
+        })
+      );
     });
 
     it("🇺🇸 should succeed acquiring United States > Delaware sales tax [no tax origin]", function() {
