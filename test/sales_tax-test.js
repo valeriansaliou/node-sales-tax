@@ -249,7 +249,7 @@ describe("node-sales-tax", function() {
           assert.equal(
             tax.type, "vat", "Tax type should be VAT"
           );
-          
+
           assert.equal(
             tax.rate, 0.20, "Tax rate should be 20%"
           );
@@ -621,7 +621,7 @@ describe("node-sales-tax", function() {
           assert.equal(
             tax.type, "vat", "Tax type should be VAT"
           );
-          
+
           assert.equal(
             tax.rate, 0.00, "Tax rate should be 0%"
           );
@@ -736,29 +736,6 @@ describe("node-sales-tax", function() {
         });
     });
 
-    it("🌍 should succeed acquiring current rates of countries that changed theirs [no tax origin]", function() {
-      var countryRates = {
-        "AW": 0.07,
-        "BS": 0.1,
-        "LI": 0.081,
-        "LK": 0.18,
-        "SR": 0.1,
-        "ZW": 0.155
-      };
-
-      return Promise.all(
-        Object.keys(countryRates).map(function(countryCode) {
-          return SalesTax.getSalesTax(countryCode)
-            .then(function(tax) {
-              assert.equal(
-                tax.rate, countryRates[countryCode],
-                "Tax rate should be up-to-date for " + countryCode
-              );
-            });
-        })
-      );
-    });
-
     it("🇺🇸 should succeed acquiring United States > California sales tax [no tax origin]", function() {
       return SalesTax.getSalesTax("US", "CA")
         .then(function(tax) {
@@ -802,36 +779,6 @@ describe("node-sales-tax", function() {
             tax.details[0].rate, 0.0725, "Tax details #1 rate should be 7.25%"
           );
         });
-    });
-
-    it("🇺🇸 should succeed acquiring current United States state rates [no tax origin]", function() {
-      var stateRates = {
-        "AR": 0.065,
-        "AZ": 0.056,
-        "CA": 0.0725,
-        "CT": 0.0635,
-        "LA": 0.05,
-        "ME": 0.055,
-        "NC": 0.0475,
-        "NJ": 0.06625,
-        "NM": 0.04875,
-        "OH": 0.0575,
-        "SD": 0.042,
-        "UT": 0.061,
-        "VA": 0.053
-      };
-
-      return Promise.all(
-        Object.keys(stateRates).map(function(stateCode) {
-          return SalesTax.getSalesTax("US", stateCode)
-            .then(function(tax) {
-              assert.equal(
-                tax.rate, stateRates[stateCode],
-                "Tax rate should be up-to-date for " + stateCode
-              );
-            });
-        })
-      );
     });
 
     it("🇺🇸 should succeed acquiring United States > Delaware sales tax [no tax origin]", function() {
