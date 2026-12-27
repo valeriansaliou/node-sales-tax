@@ -736,6 +736,29 @@ describe("node-sales-tax", function() {
         });
     });
 
+    it("🌍 should succeed acquiring current rates of countries that changed theirs [no tax origin]", function() {
+      var countryRates = {
+        "AW": 0.07,
+        "BS": 0.1,
+        "LI": 0.081,
+        "LK": 0.18,
+        "SR": 0.1,
+        "ZW": 0.155
+      };
+
+      return Promise.all(
+        Object.keys(countryRates).map(function(countryCode) {
+          return SalesTax.getSalesTax(countryCode)
+            .then(function(tax) {
+              assert.equal(
+                tax.rate, countryRates[countryCode],
+                "Tax rate should be up-to-date for " + countryCode
+              );
+            });
+        })
+      );
+    });
+
     it("🇺🇸 should succeed acquiring United States > California sales tax [no tax origin]", function() {
       return SalesTax.getSalesTax("US", "CA")
         .then(function(tax) {
