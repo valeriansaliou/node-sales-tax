@@ -646,7 +646,7 @@ United States EIN (U.S. Employer Identification Number) are validated against EI
 
 ### :canada: Canada
 
-Canada BN (Business Number) are validated against BN format rules.
+Canada BN (Business Number) are validated against BN format rules. GST/HST account numbers (a BN followed by `RT` and 4 digits, eg. `123456789RT0001`) are accepted too.
 
 ### :black_flag: Rest of the world
 

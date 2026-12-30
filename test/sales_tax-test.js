@@ -1950,6 +1950,42 @@ describe("node-sales-tax", function() {
           );
         });
     });
+
+    it("🇨🇦 should check Canada business number as valid", function() {
+      return SalesTax.validateTaxNumber("CA", "123456789")
+        .then(function(isValid) {
+          assert.ok(
+            isValid, "Tax number should be valid"
+          );
+        });
+    });
+
+    it("🇨🇦 should check Canada GST/HST account number as valid", function() {
+      return SalesTax.validateTaxNumber("CA", "123456789RT0001")
+        .then(function(isValid) {
+          assert.ok(
+            isValid, "Tax number should be valid"
+          );
+        });
+    });
+
+    it("🇨🇦 should check Canada GST/HST account number with spaces as valid", function() {
+      return SalesTax.validateTaxNumber("CA", "123456789 RT 0001")
+        .then(function(isValid) {
+          assert.ok(
+            isValid, "Tax number should be valid"
+          );
+        });
+    });
+
+    it("🇨🇦 should check Canada payroll account number as invalid", function() {
+      return SalesTax.validateTaxNumber("CA", "123456789RP0001")
+        .then(function(isValid) {
+          assert.ok(
+            !isValid, "Tax number should be invalid"
+          );
+        });
+    });
   });
 
   describe("getTaxExchangeStatus", function() {
