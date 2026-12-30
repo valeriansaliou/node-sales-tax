@@ -1887,6 +1887,10 @@ describe("node-sales-tax", function() {
 
   describe("validateTaxNumber", function() {
     it("🇳🇱 should check Netherlands tax number as valid", function() {
+      // Disable online validations, since the EU VIES API can be slow enough \
+      //   to exceed the test timeout (breaking our tests)
+      SalesTax.toggleEnabledTaxNumberFraudCheck(false);
+
       return SalesTax.validateTaxNumber("NL", "NL853746333B01")
         .then(function(isValid) {
           assert.ok(
@@ -1896,6 +1900,10 @@ describe("node-sales-tax", function() {
     });
 
     it("🇫🇷 should check Netherlands tax number with spaces as valid", function() {
+      // Disable online validations, since the EU VIES API can be slow enough \
+      //   to exceed the test timeout (breaking our tests)
+      SalesTax.toggleEnabledTaxNumberFraudCheck(false);
+
       return SalesTax.validateTaxNumber("NL", "NL 8537 46333 B01")
         .then(function(isValid) {
           assert.ok(
