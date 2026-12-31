@@ -1,6 +1,40 @@
 Changelog
 =========
 
+## 2.25.0 (2026-12-31)
+
+### Tax Rate Updates
+
+* **Aruba**: 12.5% to 7%, and its rate before 1st January 2023 is now 6% [[@Ishaan3H](https://github.com/Ishaan3H), [#96](https://github.com/valeriansaliou/node-sales-tax/pull/96)].
+* **Bahamas**: 12% to 10% (1st January 2022) [[@Ishaan3H](https://github.com/Ishaan3H), [#96](https://github.com/valeriansaliou/node-sales-tax/pull/96)].
+* **Liechtenstein**: 7.7% to 8.1% (1st January 2024) [[@Ishaan3H](https://github.com/Ishaan3H), [#96](https://github.com/valeriansaliou/node-sales-tax/pull/96)].
+* **Sri Lanka**: 12% to 15% (1st September 2022), then 18% (1st January 2024) [[@Ishaan3H](https://github.com/Ishaan3H), [#96](https://github.com/valeriansaliou/node-sales-tax/pull/96)].
+* **Suriname**: 15% to 10% [[@Ishaan3H](https://github.com/Ishaan3H), [#96](https://github.com/valeriansaliou/node-sales-tax/pull/96)].
+* **Thailand**: 10% to 7%, until the scheduled change to 10% (1st October 2027) [[@Ishaan3H](https://github.com/Ishaan3H), [#96](https://github.com/valeriansaliou/node-sales-tax/pull/96)].
+* **Zimbabwe**: 15% to 15.5% (1st January 2026) [[@Ishaan3H](https://github.com/Ishaan3H), [#96](https://github.com/valeriansaliou/node-sales-tax/pull/96)].
+* **Pakistan**: 17% to 18% (14th February 2023) [[@JakeStabTavern](https://github.com/JakeStabTavern), [#97](https://github.com/valeriansaliou/node-sales-tax/pull/97)].
+* **Qatar**: removed 5%, as VAT has not been introduced there [[@taza-ae](https://github.com/taza-ae), [#92](https://github.com/valeriansaliou/node-sales-tax/pull/92)].
+* **Kuwait**: removed 5%, as VAT has not been introduced there [[@taza-ae](https://github.com/taza-ae), [#92](https://github.com/valeriansaliou/node-sales-tax/pull/92)].
+* **Arkansas, United States**: 6% to 6.5% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Arizona, United States**: 6.6% to 5.6% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **California, United States**: 8.25% to 7.25% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Connecticut, United States**: 6% to 6.35% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Louisiana, United States**: 4% to 5% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Maine, United States**: 5% to 5.5% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **North Carolina, United States**: 5.75% to 4.75% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **New Jersey, United States**: 7% to 6.625% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **New Mexico, United States**: 5% to 4.875% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Ohio, United States**: 5.5% to 5.75% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **South Dakota, United States**: 4% to 4.2% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Utah, United States**: 5.95% to 6.1% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Virginia, United States**: 5% to 5.3% [[@Ishaan3H](https://github.com/Ishaan3H), [#95](https://github.com/valeriansaliou/node-sales-tax/pull/95)].
+* **Romania**: fix the date of the 19% to 21% change, which was applied one day late (1st August 2025) [[@jeremychia](https://github.com/jeremychia), [#98](https://github.com/valeriansaliou/node-sales-tax/pull/98)].
+
+### New Features
+
+* Add the past standard VAT rates since 2012 of 13 EU countries: Croatia, Cyprus, Czech Republic, Finland, France, Greece, Italy, Latvia, Luxembourg, Netherlands, Romania, Slovenia and Spain [[@jeremychia](https://github.com/jeremychia), [#98](https://github.com/valeriansaliou/node-sales-tax/pull/98)].
+* **Canada**: accept GST/HST account numbers in tax number validation (eg. `123456789RT0001`), in addition to Business Numbers [[@resenorlando](https://github.com/resenorlando), [#99](https://github.com/valeriansaliou/node-sales-tax/pull/99)].
+
 ## 2.24.0 (2026-11-15)
 
 ### Breaking Changes
